@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flood Watch: review console</title>
+<style>body{margin:0;background:#0c1622;color:#e7edf6;font:17px/1.6 system-ui}main{max-width:900px;margin:auto;padding:36px 22px}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1;margin:.2em 0}h2{font-size:1.2rem;color:#9be1d0}article,aside{background:#1b2a3b;padding:16px 20px;border-radius:12px;margin:15px 0}button{font:inherit;background:#9be1d0;color:#0c1622;border:0;padding:8px 14px;border-radius:6px}a{color:#b2dbfc}small{color:#bbcada}code{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<main><small>AGENTIC AI · REAL FEED REPLAY</small><h1>Flood Watch Analyst</h1><p>A read-only evidence agent for a human operator. Not a live alert, forecast or safety decision.</p>
+<button id="next">Show next tool decision</button> <button id="reset">Reset</button><section id="trace" aria-live="polite"></section>
+<section id="draft" hidden><h2>Draft for human review</h2><article id="body"></article></section>
+<p><a href="https://www.gov.uk/check-flooding">Check current flood warnings on GOV.UK</a></p><small>Source: Environment Agency flood-monitoring data under the Open Government Licence v3.0.</small></main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+const data=JSON.parse(document.getElementById('payload').textContent);
+const trace=document.getElementById('trace'), draft=document.getElementById('draft'), next=document.getElementById('next'); let index=0;
+function row(container,text){const p=document.createElement('p');p.textContent=text;container.append(p);}
+function show(){const op=data.tool_trace[index++];if(!op)return; const a=document.createElement('article');row(a,op.tool.toUpperCase()+' · '+op.status+(op.count===undefined?'':' · '+op.count+' records'));row(a,op.why); const link=document.createElement('a');link.href=op.source;link.textContent='Official endpoint';a.append(link);trace.append(a);
+if(index===data.tool_trace.length){draft.hidden=false;next.disabled=true;}}
+const out=document.getElementById('body');row(out,'Captured: '+data.as_of);row(out,'Active warning rows: '+data.warnings.length+' · external actions: '+data.external_actions);for(const note of data.notes)row(out,note);
+for(const w of data.warnings)row(out,'Official severity '+w.severity+' · '+w.source_timestamp+' · '+w.source+(w.timestamp_review?' · check timestamp':''));
+for(const m of data.fresh_measurements)row(out,'Level '+m.value+' '+m.unit+' · '+m.source_timestamp+' · '+m.source);
+next.onclick=show;document.getElementById('reset').onclick=()=>{trace.replaceChildren();draft.hidden=true;index=0;next.disabled=false;};show();
+</script></html>

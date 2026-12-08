@@ -1,0 +1,14 @@
+name: Flood-watch replay and tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+      - run: python agent.py --state :memory: --replay docs/capture.json > /tmp/replay.json && diff -u docs/report.json /tmp/replay.json

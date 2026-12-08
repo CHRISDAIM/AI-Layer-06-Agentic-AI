@@ -1,0 +1,50 @@
+{
+  "status": "human review only",
+  "as_of": "2026-12-08T00:27:28+00:00",
+  "warnings": [
+    {
+      "severity": 3,
+      "source": "http://environment.data.gov.uk/flood-monitoring/id/floods/061WAF23ThmsTrbs",
+      "source_timestamp": "2026-12-07T16:30:00",
+      "version": "55f03863576a4128",
+      "timestamp_review": true,
+      "new": true
+    }
+  ],
+  "fresh_measurements": [
+    {
+      "source": "http://environment.data.gov.uk/flood-monitoring/id/measures/1029TH-level-downstage-i-15_min-mASD",
+      "source_timestamp": "2026-12-07T23:45:00Z",
+      "value": -0.132,
+      "unit": "mASD"
+    },
+    {
+      "source": "http://environment.data.gov.uk/flood-monitoring/id/measures/1029TH-level-stage-i-15_min-mASD",
+      "source_timestamp": "2026-12-07T23:45:00Z",
+      "value": 0.178,
+      "unit": "mASD"
+    }
+  ],
+  "notes": [
+    "Active official warning rows require operator review.",
+    "Recent readings are contextual only and not spatially matched to warning areas."
+  ],
+  "tool_trace": [
+    {
+      "tool": "warnings",
+      "status": "ok",
+      "count": 2,
+      "why": "Check official alert status before deciding what evidence to collect.",
+      "source": "https://environment.data.gov.uk/flood-monitoring/id/floods"
+    },
+    {
+      "tool": "levels",
+      "status": "ok",
+      "count": 2,
+      "why": "Collect context for the warning review.",
+      "source": "https://environment.data.gov.uk/flood-monitoring/id/stations/1029TH/measures"
+    }
+  ],
+  "station_count": null,
+  "external_actions": 0
+}
